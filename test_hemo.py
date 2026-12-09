@@ -69,3 +69,25 @@ def test_flask_routes():
 if __name__ == "__main__":
     test_compatibility_logic()
     test_flask_routes()
+
+def test_lowercase_blood_group():
+    result = check_blood_compatibility("o-", "a+")
+    assert result["compatible"] is True
+
+
+def test_blood_group_with_extra_spaces():
+    result = check_blood_compatibility(" O- ", " A+ ")
+    assert result["compatible"] is True
+
+
+def test_invalid_donor_blood_group():
+    result = check_blood_compatibility("C+", "A+")
+    assert result["status"] == "warning"
+    assert result["title"] == "Invalid Donor Group"
+
+
+def test_invalid_recipient_blood_group():
+    result = check_blood_compatibility("O-", "C+")
+    assert result["status"] == "warning"
+    assert result["title"] == "Invalid Recipient Group"
+
